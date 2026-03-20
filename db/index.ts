@@ -1,5 +1,8 @@
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
+import { Client } from "pg";
+import { drizzle } from "drizzle-orm/node-postgres";
 
-const sql = neon(process.env.DATABASE_URL!);
-export const db = drizzle({ client: sql });
+const client = new Client({
+  connectionString: process.env.DATABASE_URL!,
+});
+client.connect();
+export const db = drizzle(client);
